@@ -1,0 +1,98 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      retries: 5
+
+  airflow-init:
+    image: apache/airflow:2.9.0
+    env_file: .env
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        pip install dbt-duckdb==1.8.1 httpx==0.27.0 plotly==5.22.0 \
+          pandas==2.2.2 fastapi==0.111.0 uvicorn==0.29.0 \
+          reportlab==4.2.0 faker==25.0.0 &&
+        airflow db init &&
+        airflow users create \
+          --username admin --password admin \
+          --firstname Admin --lastname User \
+          --role Admin --email admin@example.com
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/plugins:/opt/airflow/plugins
+      - ./ingestion:/opt/airflow/ingestion
+      - ./reporting:/opt/airflow/reporting
+      - ./api:/opt/airflow/api
+      - ./dbt_hospital:/opt/airflow/dbt_hospital
+      - ./data:/opt/airflow/data
+      - ./dashboard:/opt/airflow/dashboard
+      - ./reports:/opt/airflow/reports
+
+  airflow-webserver:
+    image: apache/airflow:2.9.0
+    env_file: .env
+    command: webserver
+    ports:
+      - "8081:8080"
+    depends_on:
+      - airflow-init
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./ingestion:/opt/airflow/ingestion
+      - ./reporting:/opt/airflow/reporting
+      - ./api:/opt/airflow/api
+      - ./dbt_hospital:/opt/airflow/dbt_hospital
+      - ./data:/opt/airflow/data
+      - ./dashboard:/opt/airflow/dashboard
+      - ./reports:/opt/airflow/reports
+
+  airflow-scheduler:
+    image: apache/airflow:2.9.0
+    env_file: .env
+    command: scheduler
+    depends_on:
+      - airflow-init
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./ingestion:/opt/airflow/ingestion
+      - ./reporting:/opt/airflow/reporting
+      - ./api:/opt/airflow/api
+      - ./dbt_hospital:/opt/airflow/dbt_hospital
+      - ./data:/opt/airflow/data
+      - ./dashboard:/opt/airflow/dashboard
+      - ./reports:/opt/airflow/reports
+
+  api:
+    image: python:3.11-slim
+    working_dir: /app
+    command: >
+      bash -c "pip install fastapi uvicorn duckdb pandas &&
+               uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./api:/app/api
+      - ./data:/app/data
+    environment:
+      DUCKDB_PATH: /app/data/hospital.duckdb
+
+volumes:
+  postgres_data:

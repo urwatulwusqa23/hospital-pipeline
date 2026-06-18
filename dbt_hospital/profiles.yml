@@ -1,0 +1,7 @@
+hospital_duckdb:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: /opt/airflow/data/hospital.duckdb
+      threads: 4

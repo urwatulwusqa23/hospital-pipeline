@@ -1,0 +1,17 @@
+name: hospital_dbt
+version: '1.0.0'
+config-version: 2
+
+profile: hospital_duckdb
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  hospital_dbt:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

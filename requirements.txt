@@ -1,0 +1,10 @@
+dbt-duckdb==1.8.1
+httpx==0.27.0
+apache-airflow==2.9.0
+cryptography
+plotly==5.22.0
+pandas==2.2.2
+fastapi==0.111.0
+uvicorn==0.29.0
+reportlab==4.2.0
+faker==25.0.0

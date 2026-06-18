@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.env
+airflow/logs/
+dbt_hospital/target/
+dbt_hospital/dbt_packages/
+postgres_data/
+data/hospital.duckdb
+reports/
+dashboard/
+*.egg-info/
