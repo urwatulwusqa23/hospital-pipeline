@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospital Pipeline — Dashboard</title>
+  <style>
+    body { font-family: Inter, sans-serif; background: #f8fafc; margin: 0; padding: 2rem; color: #1e1b4b; }
+    h1   { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    p.sub{ color: #6366f1; margin-top: 0; }
+    .cards { display: flex; gap: 1rem; margin: 1.5rem 0; }
+    .card  { background: #fff; border-radius: 8px; padding: 1.2rem 1.8rem;
+             box-shadow: 0 1px 4px rgba(0,0,0,.08); flex: 1; }
+    .card h2 { margin: 0; font-size: 2rem; color: #6366f1; }
+    .card p  { margin: 0.25rem 0 0; color: #64748b; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff;
+            border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    th    { background: #6366f1; color: #fff; padding: 0.75rem 1rem; text-align: left; font-size: 0.85rem; }
+    td    { padding: 0.7rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+    tr:last-child td { border-bottom: none; }
+    .badge { padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .badge.success { background: #d1fae5; color: #065f46; }
+    .badge.failed  { background: #fee2e2; color: #991b1b; }
+    .badge.running { background: #fef3c7; color: #92400e; }
+    .actions { margin-bottom: 1rem; }
+    .btn { background: #6366f1; color: #fff; border: none; padding: 0.5rem 1.2rem;
+           border-radius: 6px; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Hospital Pipeline — Admin Dashboard</h1>
+  <p class="sub">Last 10 pipeline runs &nbsp;|&nbsp; <a href="/admin/">Django Admin</a></p>
+
+  <div class="cards">
+    <div class="card"><h2>{{ total_runs }}</h2><p>Total Runs</p></div>
+    <div class="card"><h2>{{ success_count }}</h2><p>Successful</p></div>
+    <div class="card"><h2>{{ failed_count }}</h2><p>Failed</p></div>
+    {% if last_run %}
+    <div class="card">
+      <h2>{{ last_run.patient_count }}</h2>
+      <p>Patients (last run)</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="/admin/analytics/pipelinerun/">View all runs in Admin</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Run Date</th><th>Status</th><th>Patients</th>
+        <th>Admissions</th><th>Diagnoses</th><th>Duration (s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for run in runs %}
+      <tr>
+        <td>{{ run.run_date|date:"Y-m-d H:i" }}</td>
+        <td><span class="badge {{ run.status }}">{{ run.get_status_display }}</span></td>
+        <td>{{ run.patient_count }}</td>
+        <td>{{ run.admission_count }}</td>
+        <td>{{ run.diagnosis_count }}</td>
+        <td>{{ run.duration_sec|default:"—" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" style="text-align:center;color:#64748b">No pipeline runs yet. Trigger the Airflow DAG first.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

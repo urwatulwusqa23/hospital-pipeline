@@ -8,3 +8,5 @@ fastapi==0.111.0
 uvicorn==0.29.0
 reportlab==4.2.0
 faker==25.0.0
+django==4.2.*
+psycopg2-binary

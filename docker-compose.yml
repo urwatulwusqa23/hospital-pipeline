@@ -94,5 +94,33 @@ services:
     environment:
       DUCKDB_PATH: /app/data/hospital.duckdb
 
+  django:
+    image: python:3.11-slim
+    working_dir: /app
+    command: >
+      bash -c "pip install django==4.2.* psycopg2-binary &&
+               python manage.py migrate --noinput &&
+               python manage.py shell -c \"
+                 from django.contrib.auth import get_user_model;
+                 U = get_user_model();
+                 U.objects.filter(username='admin').exists() or
+                 U.objects.create_superuser('admin','admin@example.com','admin')
+               \" &&
+               python manage.py runserver 0.0.0.0:8082"
+    ports:
+      - "8082:8082"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./django_app:/app
+    environment:
+      DJANGO_SETTINGS_MODULE: hospital_admin.settings
+      POSTGRES_HOST:     postgres
+      POSTGRES_DB:       airflow
+      POSTGRES_USER:     airflow
+      POSTGRES_PASSWORD: airflow
+      DJANGO_DEBUG:      "True"
+
 volumes:
   postgres_data:

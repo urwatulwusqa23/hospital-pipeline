@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import time
 from datetime import timedelta
 
 from airflow import DAG
@@ -11,6 +12,7 @@ DUCKDB_PATH   = "/opt/airflow/data/hospital.duckdb"
 DASHBOARD_OUT = "/opt/airflow/dashboard/index.html"
 PDF_OUT       = "/opt/airflow/reports/hospital_report.pdf"
 DBT_DIR       = "/opt/airflow/dbt_hospital"
+DJANGO_DB_URL = "postgresql://airflow:airflow@postgres:5432/airflow"
 
 default_args = {
     "owner": "data_engineer",
@@ -20,12 +22,34 @@ default_args = {
 }
 
 
+def _log_run_to_django(status: str, counts: dict, duration: float, error: str = "") -> None:
+    """Write a PipelineRun record to the Django-managed Postgres table."""
+    import psycopg2
+    try:
+        conn = psycopg2.connect(DJANGO_DB_URL)
+        cur  = conn.cursor()
+        cur.execute("""
+            INSERT INTO analytics_pipelinerun
+                (run_date, status, patient_count, admission_count,
+                 diagnosis_count, duration_sec, error_message)
+            VALUES (NOW(), %s, %s, %s, %s, %s, %s)
+        """, (status, counts.get("patients", 0), counts.get("admissions", 0),
+              counts.get("diagnoses", 0), round(duration, 2), error))
+        conn.commit()
+        cur.close()
+        conn.close()
+    except Exception as exc:
+        print(f"[django-log] Could not write pipeline run: {exc}")
+
+
 def ingest(**ctx):
     import sys; sys.path.insert(0, "/opt/airflow")
     from ingestion.generate_data import run_ingestion
+    t0 = time.time()
     counts = run_ingestion(db_path=DUCKDB_PATH)
     print(f"Generated: {counts}")
     ctx["ti"].xcom_push(key="counts", value=counts)
+    ctx["ti"].xcom_push(key="t0",     value=t0)
 
 
 def validate(**ctx):
@@ -51,27 +75,42 @@ def gen_pdf(**ctx):
     run_pdf(db_path=DUCKDB_PATH, output_path=PDF_OUT)
 
 
+def log_success(**ctx):
+    ti     = ctx["ti"]
+    counts = ti.xcom_pull(task_ids="generate_and_ingest", key="counts") or {}
+    t0     = ti.xcom_pull(task_ids="generate_and_ingest", key="t0") or time.time()
+    _log_run_to_django("success", counts, time.time() - t0)
+
+
+def log_failure(context):
+    _log_run_to_django(
+        "failed", {}, 0,
+        error=str(context.get("exception", "Unknown error")),
+    )
+
+
 with DAG(
     dag_id="hospital_patient_pipeline",
     description="Generate synthetic patient data -> DuckDB -> dbt -> Dashboard + PDF + API",
     schedule_interval="@daily",
     start_date=days_ago(1),
     catchup=False,
-    default_args=default_args,
+    default_args={**default_args, "on_failure_callback": log_failure},
     tags=["healthcare", "duckdb", "dbt", "etl"],
 ) as dag:
 
-    t_ingest = PythonOperator(task_id="generate_and_ingest", python_callable=ingest)
-    t_validate = PythonOperator(task_id="validate_raw_data", python_callable=validate)
-    t_dbt_run = BashOperator(
+    t_ingest    = PythonOperator(task_id="generate_and_ingest",  python_callable=ingest)
+    t_validate  = PythonOperator(task_id="validate_raw_data",    python_callable=validate)
+    t_dbt_run   = BashOperator(
         task_id="dbt_run",
         bash_command=f"cd {DBT_DIR} && dbt run --profiles-dir . --project-dir .",
     )
-    t_dbt_test = BashOperator(
+    t_dbt_test  = BashOperator(
         task_id="dbt_test",
         bash_command=f"cd {DBT_DIR} && dbt test --profiles-dir . --project-dir .",
     )
-    t_dashboard = PythonOperator(task_id="generate_dashboard", python_callable=gen_dashboard)
-    t_pdf = PythonOperator(task_id="generate_pdf_report", python_callable=gen_pdf)
+    t_dashboard = PythonOperator(task_id="generate_dashboard",   python_callable=gen_dashboard)
+    t_pdf       = PythonOperator(task_id="generate_pdf_report",  python_callable=gen_pdf)
+    t_log       = PythonOperator(task_id="log_run_to_django",    python_callable=log_success)
 
-    t_ingest >> t_validate >> t_dbt_run >> t_dbt_test >> [t_dashboard, t_pdf]
+    t_ingest >> t_validate >> t_dbt_run >> t_dbt_test >> [t_dashboard, t_pdf] >> t_log
