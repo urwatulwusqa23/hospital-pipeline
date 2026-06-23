@@ -15,20 +15,17 @@ services:
       retries: 5
 
   airflow-init:
-    image: apache/airflow:2.9.0
+    build: ./airflow
     env_file: .env
     entrypoint: /bin/bash
     command:
       - -c
       - |
-        pip install dbt-duckdb==1.8.1 httpx==0.27.0 plotly==5.22.0 \
-          pandas==2.2.2 fastapi==0.111.0 uvicorn==0.29.0 \
-          reportlab==4.2.0 faker==25.0.0 &&
         airflow db init &&
         airflow users create \
           --username admin --password admin \
           --firstname Admin --lastname User \
-          --role Admin --email admin@example.com
+          --role Admin --email admin@example.com || true
     depends_on:
       postgres:
         condition: service_healthy
@@ -45,13 +42,16 @@ services:
       - ./reports:/opt/airflow/reports
 
   airflow-webserver:
-    image: apache/airflow:2.9.0
+    build: ./airflow
     env_file: .env
     command: webserver
     ports:
       - "8081:8080"
     depends_on:
-      - airflow-init
+      airflow-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./airflow/logs:/opt/airflow/logs
@@ -64,11 +64,14 @@ services:
       - ./reports:/opt/airflow/reports
 
   airflow-scheduler:
-    image: apache/airflow:2.9.0
+    build: ./airflow
     env_file: .env
     command: scheduler
     depends_on:
-      - airflow-init
+      airflow-init:
+        condition: service_completed_successfully
+      postgres:
+        condition: service_healthy
     volumes:
       - ./airflow/dags:/opt/airflow/dags
       - ./airflow/logs:/opt/airflow/logs
@@ -100,12 +103,7 @@ services:
     command: >
       bash -c "pip install django==4.2.* psycopg2-binary &&
                python manage.py migrate --noinput &&
-               python manage.py shell -c \"
-                 from django.contrib.auth import get_user_model;
-                 U = get_user_model();
-                 U.objects.filter(username='admin').exists() or
-                 U.objects.create_superuser('admin','admin@example.com','admin')
-               \" &&
+               python manage.py createsuperuser --noinput --username admin --email admin@example.com || true &&
                python manage.py runserver 0.0.0.0:8082"
     ports:
       - "8082:8082"
@@ -115,12 +113,13 @@ services:
     volumes:
       - ./django_app:/app
     environment:
-      DJANGO_SETTINGS_MODULE: hospital_admin.settings
-      POSTGRES_HOST:     postgres
-      POSTGRES_DB:       airflow
-      POSTGRES_USER:     airflow
-      POSTGRES_PASSWORD: airflow
-      DJANGO_DEBUG:      "True"
+      DJANGO_SETTINGS_MODULE:    hospital_admin.settings
+      DJANGO_SUPERUSER_PASSWORD: admin
+      POSTGRES_HOST:             postgres
+      POSTGRES_DB:               airflow
+      POSTGRES_USER:             airflow
+      POSTGRES_PASSWORD:         airflow
+      DJANGO_DEBUG:              "True"
 
 volumes:
   postgres_data:

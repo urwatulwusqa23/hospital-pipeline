@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(try { $dj = Invoke-WebRequest \"http://localhost:8082/\" -UseBasicParsing; \"Django: $\\($dj.StatusCode\\)\" } catch { \"Django: $\\($_.Exception.Response.StatusCode.value__\\) \\(redirect — expected for login\\)\" })",
+      "PowerShell(Start-Process \"http://localhost:8081\")",
+      "PowerShell(Start-Process \"http://localhost:8082\")",
+      "PowerShell(Start-Process \"http://localhost:8000/docs\")",
+      "PowerShell(docker exec hospital-pipeline-airflow-scheduler-1 airflow dags trigger hospital_patient_pipeline 2>&1)",
+      "PowerShell(docker exec hospital-pipeline-airflow-scheduler-1 airflow dags unpause hospital_patient_pipeline 2>&1)",
+      "PowerShell(docker exec hospital-pipeline-airflow-scheduler-1 airflow tasks logs hospital_patient_pipeline generate_dashboard \"2026-06-23T13:10:00+00:00\" 2>&1)",
+      "PowerShell(docker exec hospital-pipeline-airflow-scheduler-1 airflow tasks logs hospital_patient_pipeline generate_pdf_report \"2026-06-23T13:10:00+00:00\" 2>&1)",
+      "PowerShell(docker exec hospital-pipeline-airflow-scheduler-1 bash -c \"tail -60 '/opt/airflow/logs/dag_id=hospital_patient_pipeline/run_id=manual__2026-06-23T13:10:00+00:00/task_id=generate_dashboard/attempt=2.log'\" 2>&1)",
+      "PowerShell(docker exec hospital-pipeline-airflow-scheduler-1 bash -c \"tail -40 '/opt/airflow/logs/dag_id=hospital_patient_pipeline/run_id=manual__2026-06-23T13:10:00+00:00/task_id=generate_pdf_report/attempt=2.log'\" 2>&1)",
+      "PowerShell(docker exec hospital-pipeline-airflow-scheduler-1 bash -c \"python3 -c \\\\\"import duckdb; conn=duckdb.connect\\('/opt/airflow/data/hospital.duckdb'\\); print\\(conn.execute\\('SHOW ALL TABLES'\\).df\\(\\).to_string\\(\\)\\)\\\\\"\" 2>&1)",
+      "PowerShell(docker exec hospital-pipeline-airflow-scheduler-1 bash -c 'python3 -c \"import duckdb; conn=duckdb.connect\\(\\\\\"/opt/airflow/data/hospital.duckdb\\\\\"\\); print\\(conn.execute\\(\\\\\"SHOW ALL TABLES\\\\\"\\).fetchdf\\(\\).to_string\\(\\)\\)\"')",
+      "Bash(docker exec *)",
+      "PowerShell(docker exec hospital-pipeline-airflow-scheduler-1 bash -c \"ls -lh /opt/airflow/dashboard/index.html /opt/airflow/reports/hospital_report.pdf /opt/airflow/data/hospital.duckdb\" 2>&1)",
+      "PowerShell(Invoke-WebRequest -Uri http://localhost:8000/health -UseBasicParsing)"
+    ]
+  }
+}

@@ -1,0 +1,837 @@
+[0m13:30:16.561905 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x757888e99070>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75788a490860>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75788a4bad50>]}
+
+
+============================== 13:30:16.608300 | 846b423f-ff52-462c-8328-181d0e61021e ==============================
+[0m13:30:16.608300 [info ] [MainThread]: Running with dbt=1.11.11
+[0m13:30:16.620109 [debug] [MainThread]: running dbt with arguments {'fail_fast': 'False', 'empty': 'False', 'invocation_command': 'dbt run --profiles-dir . --project-dir .', 'profiles_dir': '.', 'target_path': 'None', 'log_path': 'logs', 'use_experimental_parser': 'False', 'write_json': 'True', 'partial_parse': 'True', 'log_format': 'default', 'use_colors': 'True', 'no_print': 'None', 'log_cache_events': 'False', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'cache_selected_only': 'False', 'debug': 'False', 'indirect_selection': 'eager', 'version_check': 'True', 'warn_error': 'None', 'printer_width': '80', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'introspect': 'True', 'static_parser': 'True'}
+[0m13:30:18.556730 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x757887590230>]}
+[0m13:30:19.257549 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7578838564e0>]}
+[0m13:30:19.274850 [info ] [MainThread]: Registered adapter: duckdb=1.8.1
+[0m13:30:20.642219 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m13:30:20.664271 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m13:30:20.672765 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75787b70c6b0>]}
+[0m13:30:30.611230 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7578838563f0>]}
+[0m13:30:31.307239 [debug] [MainThread]: Wrote artifact WritableManifest to ./target/manifest.json
+[0m13:30:31.341207 [debug] [MainThread]: Wrote artifact SemanticManifest to ./target/semantic_manifest.json
+[0m13:30:31.457290 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7578838d3650>]}
+[0m13:30:31.465333 [info ] [MainThread]: Found 7 models, 1 test, 466 macros
+[0m13:30:31.473412 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75787949b770>]}
+[0m13:30:31.489549 [info ] [MainThread]: 
+[0m13:30:31.498032 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m13:30:31.506280 [info ] [MainThread]: 
+[0m13:30:31.515364 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m13:30:31.550483 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_hospital'
+[0m13:30:31.554616 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_hospital'
+[0m13:30:31.894760 [debug] [ThreadPool]: Using duckdb connection "list_hospital"
+[0m13:30:31.898042 [debug] [ThreadPool]: Using duckdb connection "list_hospital"
+[0m13:30:31.905763 [debug] [ThreadPool]: On list_hospital: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "connection_name": "list_hospital"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where catalog_name = '"hospital"'
+    
+  
+  
+[0m13:30:31.913826 [debug] [ThreadPool]: On list_hospital: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "connection_name": "list_hospital"} */
+
+    
+    select schema_name
+    from system.information_schema.schemata
+    
+    where catalog_name = '"hospital"'
+    
+  
+  
+[0m13:30:31.923316 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:30:31.932044 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:30:32.138273 [debug] [ThreadPool]: SQL status: OK in 0.206 seconds
+[0m13:30:32.141702 [debug] [ThreadPool]: SQL status: OK in 0.218 seconds
+[0m13:30:32.154497 [debug] [ThreadPool]: On list_hospital: Close
+[0m13:30:32.167932 [debug] [ThreadPool]: On list_hospital: Close
+[0m13:30:32.198677 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_hospital, now create_hospital_main_staging)
+[0m13:30:32.203317 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_hospital, now create_hospital_main_marts)
+[0m13:30:32.211985 [debug] [ThreadPool]: Creating schema "database: "hospital"
+schema: "main_staging"
+"
+[0m13:30:32.221642 [debug] [ThreadPool]: Creating schema "database: "hospital"
+schema: "main_marts"
+"
+[0m13:30:32.328001 [debug] [ThreadPool]: Using duckdb connection "create_hospital_main_staging"
+[0m13:30:32.362468 [debug] [ThreadPool]: On create_hospital_main_staging: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "connection_name": "create_hospital_main_staging"} */
+
+    
+        select type from duckdb_databases()
+        where database_name='hospital'
+        and type='sqlite'
+    
+  
+[0m13:30:32.369182 [debug] [ThreadPool]: Using duckdb connection "create_hospital_main_marts"
+[0m13:30:32.387657 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:30:32.399206 [debug] [ThreadPool]: On create_hospital_main_marts: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "connection_name": "create_hospital_main_marts"} */
+
+    
+        select type from duckdb_databases()
+        where database_name='hospital'
+        and type='sqlite'
+    
+  
+[0m13:30:32.419536 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:30:32.656233 [debug] [ThreadPool]: SQL status: OK in 0.237 seconds
+[0m13:30:32.660014 [debug] [ThreadPool]: SQL status: OK in 0.272 seconds
+[0m13:30:32.682489 [debug] [ThreadPool]: Using duckdb connection "create_hospital_main_marts"
+[0m13:30:32.708262 [debug] [ThreadPool]: Using duckdb connection "create_hospital_main_staging"
+[0m13:30:32.715668 [debug] [ThreadPool]: On create_hospital_main_marts: BEGIN
+[0m13:30:32.725414 [debug] [ThreadPool]: On create_hospital_main_staging: BEGIN
+[0m13:30:32.750741 [debug] [ThreadPool]: SQL status: OK in 0.005 seconds
+[0m13:30:32.769755 [debug] [ThreadPool]: SQL status: OK in 0.004 seconds
+[0m13:30:32.796948 [debug] [ThreadPool]: Using duckdb connection "create_hospital_main_marts"
+[0m13:30:32.810477 [debug] [ThreadPool]: Using duckdb connection "create_hospital_main_staging"
+[0m13:30:32.824402 [debug] [ThreadPool]: On create_hospital_main_marts: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "connection_name": "create_hospital_main_marts"} */
+
+    
+    
+        create schema if not exists "hospital"."main_marts"
+    
+[0m13:30:32.853634 [debug] [ThreadPool]: On create_hospital_main_staging: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "connection_name": "create_hospital_main_staging"} */
+
+    
+    
+        create schema if not exists "hospital"."main_staging"
+    
+[0m13:30:32.879086 [debug] [ThreadPool]: SQL status: OK in 0.004 seconds
+[0m13:30:32.913391 [debug] [ThreadPool]: SQL status: OK in 0.005 seconds
+[0m13:30:32.941019 [debug] [ThreadPool]: On create_hospital_main_marts: COMMIT
+[0m13:30:32.967957 [debug] [ThreadPool]: On create_hospital_main_staging: COMMIT
+[0m13:30:32.981539 [debug] [ThreadPool]: Using duckdb connection "create_hospital_main_marts"
+[0m13:30:32.994518 [debug] [ThreadPool]: Using duckdb connection "create_hospital_main_staging"
+[0m13:30:33.012246 [debug] [ThreadPool]: On create_hospital_main_marts: COMMIT
+[0m13:30:33.025659 [debug] [ThreadPool]: On create_hospital_main_staging: COMMIT
+[0m13:30:33.098713 [debug] [ThreadPool]: SQL status: OK in 0.061 seconds
+[0m13:30:33.122471 [debug] [ThreadPool]: On create_hospital_main_marts: Close
+[0m13:30:33.126413 [debug] [ThreadPool]: SQL status: OK in 0.074 seconds
+[0m13:30:33.144694 [debug] [ThreadPool]: On create_hospital_main_staging: Close
+[0m13:30:33.257285 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_hospital_main_staging, now list_hospital_main_staging)
+[0m13:30:33.264013 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_hospital_main_marts, now list_hospital_main_marts)
+[0m13:30:33.368916 [debug] [ThreadPool]: Using duckdb connection "list_hospital_main_staging"
+[0m13:30:33.381024 [debug] [ThreadPool]: Using duckdb connection "list_hospital_main_marts"
+[0m13:30:33.388640 [debug] [ThreadPool]: On list_hospital_main_staging: BEGIN
+[0m13:30:33.398558 [debug] [ThreadPool]: On list_hospital_main_marts: BEGIN
+[0m13:30:33.409056 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:30:33.419132 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m13:30:33.661140 [debug] [ThreadPool]: SQL status: OK in 0.252 seconds
+[0m13:30:33.665087 [debug] [ThreadPool]: SQL status: OK in 0.246 seconds
+[0m13:30:33.674627 [debug] [ThreadPool]: Using duckdb connection "list_hospital_main_staging"
+[0m13:30:33.686481 [debug] [ThreadPool]: Using duckdb connection "list_hospital_main_marts"
+[0m13:30:33.697247 [debug] [ThreadPool]: On list_hospital_main_staging: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "connection_name": "list_hospital_main_staging"} */
+select
+      'hospital' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where table_schema = 'main_staging'
+    and table_catalog = 'hospital'
+  
+[0m13:30:33.709028 [debug] [ThreadPool]: On list_hospital_main_marts: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "connection_name": "list_hospital_main_marts"} */
+select
+      'hospital' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where table_schema = 'main_marts'
+    and table_catalog = 'hospital'
+  
+[0m13:30:33.736746 [debug] [ThreadPool]: SQL status: OK in 0.019 seconds
+[0m13:30:33.739705 [debug] [ThreadPool]: SQL status: OK in 0.015 seconds
+[0m13:30:33.752751 [debug] [ThreadPool]: On list_hospital_main_staging: ROLLBACK
+[0m13:30:33.769701 [debug] [ThreadPool]: On list_hospital_main_marts: ROLLBACK
+[0m13:30:33.783678 [debug] [ThreadPool]: Failed to rollback 'list_hospital_main_staging'
+[0m13:30:33.794664 [debug] [ThreadPool]: Failed to rollback 'list_hospital_main_marts'
+[0m13:30:33.802594 [debug] [ThreadPool]: On list_hospital_main_staging: Close
+[0m13:30:33.812153 [debug] [ThreadPool]: On list_hospital_main_marts: Close
+[0m13:30:33.850888 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x757889cc30e0>]}
+[0m13:30:33.860815 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:30:33.873331 [debug] [MainThread]: On master: BEGIN
+[0m13:30:33.881013 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:30:34.068286 [debug] [MainThread]: SQL status: OK in 0.187 seconds
+[0m13:30:34.077658 [debug] [MainThread]: On master: COMMIT
+[0m13:30:34.088225 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:30:34.100847 [debug] [MainThread]: On master: COMMIT
+[0m13:30:34.114059 [debug] [MainThread]: SQL status: OK in 0.003 seconds
+[0m13:30:34.130210 [debug] [MainThread]: On master: Close
+[0m13:30:34.211120 [debug] [Thread-1 (]: Began running node model.hospital_dbt.stg_admissions
+[0m13:30:34.217008 [debug] [Thread-2 (]: Began running node model.hospital_dbt.stg_diagnoses
+[0m13:30:34.222021 [debug] [Thread-3 (]: Began running node model.hospital_dbt.stg_patients
+[0m13:30:34.235605 [info ] [Thread-1 (]: 1 of 7 START sql view model main_staging.stg_admissions ........................ [RUN]
+[0m13:30:34.246710 [info ] [Thread-2 (]: 2 of 7 START sql view model main_staging.stg_diagnoses ......................... [RUN]
+[0m13:30:34.259765 [info ] [Thread-3 (]: 3 of 7 START sql view model main_staging.stg_patients .......................... [RUN]
+[0m13:30:34.273866 [debug] [Thread-1 (]: Acquiring new duckdb connection 'model.hospital_dbt.stg_admissions'
+[0m13:30:34.283976 [debug] [Thread-2 (]: Acquiring new duckdb connection 'model.hospital_dbt.stg_diagnoses'
+[0m13:30:34.298816 [debug] [Thread-3 (]: Acquiring new duckdb connection 'model.hospital_dbt.stg_patients'
+[0m13:30:34.311759 [debug] [Thread-1 (]: Began compiling node model.hospital_dbt.stg_admissions
+[0m13:30:34.324185 [debug] [Thread-2 (]: Began compiling node model.hospital_dbt.stg_diagnoses
+[0m13:30:34.334267 [debug] [Thread-3 (]: Began compiling node model.hospital_dbt.stg_patients
+[0m13:30:34.448922 [debug] [Thread-2 (]: Writing injected SQL for node "model.hospital_dbt.stg_diagnoses"
+[0m13:30:34.451253 [debug] [Thread-1 (]: Writing injected SQL for node "model.hospital_dbt.stg_admissions"
+[0m13:30:34.476314 [debug] [Thread-3 (]: Writing injected SQL for node "model.hospital_dbt.stg_patients"
+[0m13:30:34.670552 [debug] [Thread-2 (]: Began executing node model.hospital_dbt.stg_diagnoses
+[0m13:30:34.692658 [debug] [Thread-1 (]: Began executing node model.hospital_dbt.stg_admissions
+[0m13:30:34.738729 [debug] [Thread-3 (]: Began executing node model.hospital_dbt.stg_patients
+[0m13:30:35.709121 [debug] [Thread-1 (]: Writing runtime sql for node "model.hospital_dbt.stg_admissions"
+[0m13:30:35.713054 [debug] [Thread-3 (]: Writing runtime sql for node "model.hospital_dbt.stg_patients"
+[0m13:30:35.718468 [debug] [Thread-2 (]: Writing runtime sql for node "model.hospital_dbt.stg_diagnoses"
+[0m13:30:35.833328 [debug] [Thread-1 (]: Using duckdb connection "model.hospital_dbt.stg_admissions"
+[0m13:30:35.850736 [debug] [Thread-2 (]: Using duckdb connection "model.hospital_dbt.stg_diagnoses"
+[0m13:30:35.856483 [debug] [Thread-1 (]: On model.hospital_dbt.stg_admissions: BEGIN
+[0m13:30:35.864053 [debug] [Thread-3 (]: Using duckdb connection "model.hospital_dbt.stg_patients"
+[0m13:30:35.873793 [debug] [Thread-2 (]: On model.hospital_dbt.stg_diagnoses: BEGIN
+[0m13:30:35.888501 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m13:30:35.900399 [debug] [Thread-3 (]: On model.hospital_dbt.stg_patients: BEGIN
+[0m13:30:35.912660 [debug] [Thread-2 (]: Opening a new connection, currently in state init
+[0m13:30:35.931410 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m13:30:36.151970 [debug] [Thread-1 (]: SQL status: OK in 0.265 seconds
+[0m13:30:36.157451 [debug] [Thread-3 (]: SQL status: OK in 0.226 seconds
+[0m13:30:36.161740 [debug] [Thread-2 (]: SQL status: OK in 0.249 seconds
+[0m13:30:36.170642 [debug] [Thread-1 (]: Using duckdb connection "model.hospital_dbt.stg_admissions"
+[0m13:30:36.180875 [debug] [Thread-3 (]: Using duckdb connection "model.hospital_dbt.stg_patients"
+[0m13:30:36.192583 [debug] [Thread-2 (]: Using duckdb connection "model.hospital_dbt.stg_diagnoses"
+[0m13:30:36.202010 [debug] [Thread-1 (]: On model.hospital_dbt.stg_admissions: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.stg_admissions"} */
+
+  
+  create view "hospital"."main_staging"."stg_admissions__dbt_tmp" as (
+    WITH raw AS (
+    SELECT * FROM raw.admissions
+)
+
+SELECT
+    admission_id,
+    patient_id,
+    ward,
+    admission_date,
+    discharge_date,
+    outcome,
+    attending_doctor,
+    bed_number,
+    emergency,
+    CASE WHEN emergency THEN 'Emergency' ELSE 'Planned' END AS admission_type,
+    notes,
+
+    DATE(admission_date)                    AS admission_day,
+
+    CASE
+        WHEN discharge_date IS NOT NULL
+        THEN DATE_DIFF('day', admission_date, discharge_date)
+        ELSE NULL
+    END                                     AS length_of_stay_days,
+
+    CASE
+        WHEN outcome = 'Deceased'       THEN 1
+        WHEN outcome = 'Recovered'      THEN 2
+        WHEN outcome = 'Discharged'     THEN 3
+        WHEN outcome = 'Transferred'    THEN 4
+        ELSE 5
+    END                                     AS outcome_rank
+
+FROM raw
+WHERE admission_id IS NOT NULL
+  AND patient_id   IS NOT NULL
+  );
+
+[0m13:30:36.212297 [debug] [Thread-3 (]: On model.hospital_dbt.stg_patients: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.stg_patients"} */
+
+  
+  create view "hospital"."main_staging"."stg_patients__dbt_tmp" as (
+    WITH raw AS (
+    SELECT * FROM raw.patients
+)
+
+SELECT
+    patient_id,
+    TRIM(first_name)                        AS first_name,
+    TRIM(last_name)                         AS last_name,
+    first_name || ' ' || last_name          AS full_name,
+    TRY_CAST(date_of_birth AS DATE)         AS date_of_birth,
+    DATE_DIFF('year',
+        TRY_CAST(date_of_birth AS DATE),
+        CURRENT_DATE
+    )                                       AS age_years,
+    CASE
+        WHEN DATE_DIFF('year',
+            TRY_CAST(date_of_birth AS DATE), CURRENT_DATE) < 18  THEN 'Pediatric'
+        WHEN DATE_DIFF('year',
+            TRY_CAST(date_of_birth AS DATE), CURRENT_DATE) < 65  THEN 'Adult'
+        ELSE 'Senior'
+    END                                     AS age_group,
+    gender,
+    blood_type,
+    city,
+    country,
+    created_at
+
+FROM raw
+WHERE patient_id IS NOT NULL
+  );
+
+[0m13:30:36.228085 [debug] [Thread-2 (]: On model.hospital_dbt.stg_diagnoses: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.stg_diagnoses"} */
+
+  
+  create view "hospital"."main_staging"."stg_diagnoses__dbt_tmp" as (
+    WITH raw AS (
+    SELECT * FROM raw.diagnoses
+)
+
+SELECT
+    diagnosis_id,
+    admission_id,
+    patient_id,
+    icd_code,
+    diagnosis_name,
+    department,
+    diagnosed_at,
+    DATE(diagnosed_at)  AS diagnosis_date,
+    is_primary,
+    severity,
+
+    CASE severity
+        WHEN 'Critical' THEN 4
+        WHEN 'Severe'   THEN 3
+        WHEN 'Moderate' THEN 2
+        WHEN 'Mild'     THEN 1
+        ELSE 0
+    END                 AS severity_score
+
+FROM raw
+WHERE diagnosis_id IS NOT NULL
+  );
+
+[0m13:30:36.252823 [debug] [Thread-1 (]: SQL status: OK in 0.012 seconds
+[0m13:30:36.265165 [debug] [Thread-3 (]: SQL status: OK in 0.015 seconds
+[0m13:30:36.274583 [debug] [Thread-2 (]: SQL status: OK in 0.010 seconds
+[0m13:30:36.376139 [debug] [Thread-1 (]: Using duckdb connection "model.hospital_dbt.stg_admissions"
+[0m13:30:36.421906 [debug] [Thread-2 (]: Using duckdb connection "model.hospital_dbt.stg_diagnoses"
+[0m13:30:36.406740 [debug] [Thread-3 (]: Using duckdb connection "model.hospital_dbt.stg_patients"
+[0m13:30:36.430102 [debug] [Thread-1 (]: On model.hospital_dbt.stg_admissions: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.stg_admissions"} */
+alter view "hospital"."main_staging"."stg_admissions__dbt_tmp" rename to "stg_admissions"
+[0m13:30:36.440430 [debug] [Thread-2 (]: On model.hospital_dbt.stg_diagnoses: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.stg_diagnoses"} */
+alter view "hospital"."main_staging"."stg_diagnoses__dbt_tmp" rename to "stg_diagnoses"
+[0m13:30:36.454666 [debug] [Thread-3 (]: On model.hospital_dbt.stg_patients: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.stg_patients"} */
+alter view "hospital"."main_staging"."stg_patients__dbt_tmp" rename to "stg_patients"
+[0m13:30:36.470028 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m13:30:36.478845 [debug] [Thread-2 (]: SQL status: OK in 0.004 seconds
+[0m13:30:36.488178 [debug] [Thread-3 (]: SQL status: OK in 0.003 seconds
+[0m13:30:37.036944 [debug] [Thread-1 (]: On model.hospital_dbt.stg_admissions: COMMIT
+[0m13:30:37.041726 [debug] [Thread-3 (]: On model.hospital_dbt.stg_patients: COMMIT
+[0m13:30:37.049425 [debug] [Thread-2 (]: On model.hospital_dbt.stg_diagnoses: COMMIT
+[0m13:30:37.060650 [debug] [Thread-1 (]: Using duckdb connection "model.hospital_dbt.stg_admissions"
+[0m13:30:37.072603 [debug] [Thread-3 (]: Using duckdb connection "model.hospital_dbt.stg_patients"
+[0m13:30:37.081520 [debug] [Thread-2 (]: Using duckdb connection "model.hospital_dbt.stg_diagnoses"
+[0m13:30:37.094318 [debug] [Thread-1 (]: On model.hospital_dbt.stg_admissions: COMMIT
+[0m13:30:37.109974 [debug] [Thread-3 (]: On model.hospital_dbt.stg_patients: COMMIT
+[0m13:30:37.120635 [debug] [Thread-2 (]: On model.hospital_dbt.stg_diagnoses: COMMIT
+[0m13:30:37.163556 [debug] [Thread-1 (]: SQL status: OK in 0.033 seconds
+[0m13:30:37.174575 [debug] [Thread-3 (]: SQL status: OK in 0.035 seconds
+[0m13:30:37.202917 [debug] [Thread-2 (]: SQL status: OK in 0.055 seconds
+[0m13:30:37.228050 [debug] [Thread-1 (]: Using duckdb connection "model.hospital_dbt.stg_admissions"
+[0m13:30:37.241044 [debug] [Thread-3 (]: Using duckdb connection "model.hospital_dbt.stg_patients"
+[0m13:30:37.260490 [debug] [Thread-2 (]: Using duckdb connection "model.hospital_dbt.stg_diagnoses"
+[0m13:30:37.267325 [debug] [Thread-1 (]: On model.hospital_dbt.stg_admissions: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.stg_admissions"} */
+drop view if exists "hospital"."main_staging"."stg_admissions__dbt_backup" cascade
+[0m13:30:37.278009 [debug] [Thread-3 (]: On model.hospital_dbt.stg_patients: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.stg_patients"} */
+drop view if exists "hospital"."main_staging"."stg_patients__dbt_backup" cascade
+[0m13:30:37.287951 [debug] [Thread-2 (]: On model.hospital_dbt.stg_diagnoses: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.stg_diagnoses"} */
+drop view if exists "hospital"."main_staging"."stg_diagnoses__dbt_backup" cascade
+[0m13:30:37.300294 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m13:30:37.306899 [debug] [Thread-3 (]: SQL status: OK in 0.003 seconds
+[0m13:30:37.315325 [debug] [Thread-2 (]: SQL status: OK in 0.002 seconds
+[0m13:30:37.341587 [debug] [Thread-1 (]: On model.hospital_dbt.stg_admissions: Close
+[0m13:30:37.352085 [debug] [Thread-3 (]: On model.hospital_dbt.stg_patients: Close
+[0m13:30:37.370615 [debug] [Thread-2 (]: On model.hospital_dbt.stg_diagnoses: Close
+[0m13:30:37.390503 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x75788a1a6210>]}
+[0m13:30:37.398604 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x757819f19f10>]}
+[0m13:30:37.414268 [info ] [Thread-1 (]: 1 of 7 OK created sql view model main_staging.stg_admissions ................... [[32mOK[0m in 3.11s]
+[0m13:30:37.430026 [info ] [Thread-3 (]: 3 of 7 OK created sql view model main_staging.stg_patients ..................... [[32mOK[0m in 3.10s]
+[0m13:30:37.444026 [debug] [Thread-1 (]: Finished running node model.hospital_dbt.stg_admissions
+[0m13:30:37.453825 [debug] [Thread-3 (]: Finished running node model.hospital_dbt.stg_patients
+[0m13:30:37.466129 [debug] [Thread-4 (]: Began running node model.hospital_dbt.daily_admissions
+[0m13:30:37.473005 [debug] [Thread-1 (]: Began running node model.hospital_dbt.outcome_analysis
+[0m13:30:37.494399 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x757819f87cb0>]}
+[0m13:30:37.505821 [info ] [Thread-4 (]: 4 of 7 START sql table model main_marts.daily_admissions ....................... [RUN]
+[0m13:30:37.520091 [info ] [Thread-1 (]: 5 of 7 START sql table model main_marts.outcome_analysis ....................... [RUN]
+[0m13:30:37.534208 [info ] [Thread-2 (]: 2 of 7 OK created sql view model main_staging.stg_diagnoses .................... [[32mOK[0m in 3.21s]
+[0m13:30:37.547436 [debug] [Thread-4 (]: Acquiring new duckdb connection 'model.hospital_dbt.daily_admissions'
+[0m13:30:37.558926 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.hospital_dbt.stg_admissions, now model.hospital_dbt.outcome_analysis)
+[0m13:30:37.571203 [debug] [Thread-2 (]: Finished running node model.hospital_dbt.stg_diagnoses
+[0m13:30:37.579465 [debug] [Thread-4 (]: Began compiling node model.hospital_dbt.daily_admissions
+[0m13:30:37.589199 [debug] [Thread-1 (]: Began compiling node model.hospital_dbt.outcome_analysis
+[0m13:30:37.599753 [debug] [Thread-3 (]: Began running node model.hospital_dbt.diagnosis_stats
+[0m13:30:37.603626 [debug] [Thread-2 (]: Began running node model.hospital_dbt.patient_summary
+[0m13:30:37.634062 [debug] [Thread-4 (]: Writing injected SQL for node "model.hospital_dbt.daily_admissions"
+[0m13:30:37.658610 [debug] [Thread-1 (]: Writing injected SQL for node "model.hospital_dbt.outcome_analysis"
+[0m13:30:37.662240 [info ] [Thread-3 (]: 6 of 7 START sql table model main_marts.diagnosis_stats ........................ [RUN]
+[0m13:30:37.672041 [info ] [Thread-2 (]: 7 of 7 START sql table model main_marts.patient_summary ........................ [RUN]
+[0m13:30:37.695173 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.hospital_dbt.stg_patients, now model.hospital_dbt.diagnosis_stats)
+[0m13:30:37.706788 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.hospital_dbt.stg_diagnoses, now model.hospital_dbt.patient_summary)
+[0m13:30:37.716759 [debug] [Thread-3 (]: Began compiling node model.hospital_dbt.diagnosis_stats
+[0m13:30:37.726179 [debug] [Thread-2 (]: Began compiling node model.hospital_dbt.patient_summary
+[0m13:30:37.744578 [debug] [Thread-4 (]: Began executing node model.hospital_dbt.daily_admissions
+[0m13:30:37.778559 [debug] [Thread-1 (]: Began executing node model.hospital_dbt.outcome_analysis
+[0m13:30:37.790446 [debug] [Thread-3 (]: Writing injected SQL for node "model.hospital_dbt.diagnosis_stats"
+[0m13:30:37.806320 [debug] [Thread-2 (]: Writing injected SQL for node "model.hospital_dbt.patient_summary"
+[0m13:30:38.037308 [debug] [Thread-2 (]: Began executing node model.hospital_dbt.patient_summary
+[0m13:30:38.063965 [debug] [Thread-3 (]: Began executing node model.hospital_dbt.diagnosis_stats
+[0m13:30:38.125825 [debug] [Thread-4 (]: Writing runtime sql for node "model.hospital_dbt.daily_admissions"
+[0m13:30:38.194920 [debug] [Thread-1 (]: Writing runtime sql for node "model.hospital_dbt.outcome_analysis"
+[0m13:30:38.198303 [debug] [Thread-2 (]: Writing runtime sql for node "model.hospital_dbt.patient_summary"
+[0m13:30:38.212739 [debug] [Thread-3 (]: Writing runtime sql for node "model.hospital_dbt.diagnosis_stats"
+[0m13:30:38.264912 [debug] [Thread-4 (]: Using duckdb connection "model.hospital_dbt.daily_admissions"
+[0m13:30:38.275615 [debug] [Thread-4 (]: On model.hospital_dbt.daily_admissions: BEGIN
+[0m13:30:38.279783 [debug] [Thread-2 (]: Using duckdb connection "model.hospital_dbt.patient_summary"
+[0m13:30:38.290575 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m13:30:38.298706 [debug] [Thread-3 (]: Using duckdb connection "model.hospital_dbt.diagnosis_stats"
+[0m13:30:38.306529 [debug] [Thread-1 (]: Using duckdb connection "model.hospital_dbt.outcome_analysis"
+[0m13:30:38.310836 [debug] [Thread-2 (]: On model.hospital_dbt.patient_summary: BEGIN
+[0m13:30:38.330088 [debug] [Thread-3 (]: On model.hospital_dbt.diagnosis_stats: BEGIN
+[0m13:30:38.346719 [debug] [Thread-1 (]: On model.hospital_dbt.outcome_analysis: BEGIN
+[0m13:30:38.361014 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m13:30:38.371595 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m13:30:38.382070 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m13:30:38.590463 [debug] [Thread-4 (]: SQL status: OK in 0.300 seconds
+[0m13:30:38.595589 [debug] [Thread-2 (]: SQL status: OK in 0.234 seconds
+[0m13:30:38.599997 [debug] [Thread-1 (]: SQL status: OK in 0.217 seconds
+[0m13:30:38.604012 [debug] [Thread-3 (]: SQL status: OK in 0.234 seconds
+[0m13:30:38.610285 [debug] [Thread-4 (]: Using duckdb connection "model.hospital_dbt.daily_admissions"
+[0m13:30:38.620495 [debug] [Thread-2 (]: Using duckdb connection "model.hospital_dbt.patient_summary"
+[0m13:30:38.629269 [debug] [Thread-1 (]: Using duckdb connection "model.hospital_dbt.outcome_analysis"
+[0m13:30:38.638035 [debug] [Thread-3 (]: Using duckdb connection "model.hospital_dbt.diagnosis_stats"
+[0m13:30:38.647586 [debug] [Thread-4 (]: On model.hospital_dbt.daily_admissions: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.daily_admissions"} */
+
+  
+    
+    
+
+    create  table
+      "hospital"."main_marts"."daily_admissions__dbt_tmp"
+  
+    as (
+      WITH adm AS (
+    SELECT * FROM "hospital"."main_staging"."stg_admissions"
+)
+
+SELECT
+    admission_day,
+    ward,
+    COUNT(*)                                        AS total_admissions,
+    SUM(CASE WHEN emergency THEN 1 ELSE 0 END)      AS emergency_admissions,
+    SUM(CASE WHEN NOT emergency THEN 1 ELSE 0 END)  AS planned_admissions,
+    ROUND(AVG(length_of_stay_days), 1)              AS avg_length_of_stay,
+    COUNT(DISTINCT patient_id)                      AS unique_patients,
+    COUNT(DISTINCT attending_doctor)                AS doctors_on_duty
+
+FROM adm
+WHERE admission_day IS NOT NULL
+GROUP BY admission_day, ward
+ORDER BY admission_day DESC, total_admissions DESC
+    );
+  
+  
+[0m13:30:38.658483 [debug] [Thread-2 (]: On model.hospital_dbt.patient_summary: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.patient_summary"} */
+
+  
+    
+    
+
+    create  table
+      "hospital"."main_marts"."patient_summary__dbt_tmp"
+  
+    as (
+      WITH patients AS (
+    SELECT * FROM "hospital"."main_staging"."stg_patients"
+),
+admissions AS (
+    SELECT * FROM "hospital"."main_staging"."stg_admissions"
+),
+diagnoses AS (
+    SELECT * FROM "hospital"."main_staging"."stg_diagnoses"
+),
+
+patient_admissions AS (
+    SELECT
+        patient_id,
+        COUNT(*)                                           AS total_admissions,
+        SUM(CASE WHEN emergency THEN 1 ELSE 0 END)        AS emergency_admissions,
+        AVG(length_of_stay_days)                          AS avg_length_of_stay,
+        MAX(length_of_stay_days)                          AS max_length_of_stay,
+        MIN(admission_date)                               AS first_admission,
+        MAX(admission_date)                               AS last_admission,
+        MAX(outcome)                                      AS latest_outcome
+    FROM admissions
+    GROUP BY patient_id
+),
+
+patient_diagnoses AS (
+    SELECT
+        patient_id,
+        COUNT(*)                        AS total_diagnoses,
+        COUNT(DISTINCT icd_code)        AS unique_conditions,
+        MAX(severity_score)             AS max_severity_score
+    FROM diagnoses
+    GROUP BY patient_id
+)
+
+SELECT
+    p.patient_id,
+    p.full_name,
+    p.age_years,
+    p.age_group,
+    p.gender,
+    p.blood_type,
+    p.city,
+    p.country,
+    COALESCE(pa.total_admissions, 0)       AS total_admissions,
+    COALESCE(pa.emergency_admissions, 0)   AS emergency_admissions,
+    ROUND(pa.avg_length_of_stay, 1)        AS length_of_stay_days,
+    pa.max_length_of_stay,
+    pa.first_admission,
+    pa.last_admission,
+    pa.latest_outcome,
+    COALESCE(pd.total_diagnoses, 0)        AS total_diagnoses,
+    COALESCE(pd.unique_conditions, 0)      AS unique_conditions,
+    pd.max_severity_score
+
+FROM patients p
+LEFT JOIN patient_admissions pa USING (patient_id)
+LEFT JOIN patient_diagnoses  pd USING (patient_id)
+    );
+  
+  
+[0m13:30:38.668950 [debug] [Thread-1 (]: On model.hospital_dbt.outcome_analysis: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.outcome_analysis"} */
+
+  
+    
+    
+
+    create  table
+      "hospital"."main_marts"."outcome_analysis__dbt_tmp"
+  
+    as (
+      WITH adm AS (
+    SELECT * FROM "hospital"."main_staging"."stg_admissions"
+)
+
+SELECT
+    outcome,
+    COUNT(*)                                    AS total_patients,
+    ROUND(
+        100.0 * COUNT(*) / SUM(COUNT(*)) OVER (),
+        1
+    )                                           AS pct_of_total,
+    ROUND(AVG(length_of_stay_days), 1)          AS avg_los_days,
+    SUM(CASE WHEN emergency THEN 1 ELSE 0 END)  AS emergency_cases,
+    MIN(length_of_stay_days)                    AS min_los,
+    MAX(length_of_stay_days)                    AS max_los
+
+FROM adm
+WHERE outcome IS NOT NULL
+GROUP BY outcome
+ORDER BY total_patients DESC
+    );
+  
+  
+[0m13:30:38.680628 [debug] [Thread-3 (]: On model.hospital_dbt.diagnosis_stats: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.diagnosis_stats"} */
+
+  
+    
+    
+
+    create  table
+      "hospital"."main_marts"."diagnosis_stats__dbt_tmp"
+  
+    as (
+      WITH diag AS (
+    SELECT * FROM "hospital"."main_staging"."stg_diagnoses"
+),
+adm AS (
+    SELECT admission_id, outcome FROM "hospital"."main_staging"."stg_admissions"
+)
+
+SELECT
+    d.icd_code,
+    d.diagnosis_name,
+    d.department,
+
+    COUNT(*)                                AS total_cases,
+    COUNT(DISTINCT d.patient_id)            AS unique_patients,
+    ROUND(AVG(d.severity_score), 2)         AS avg_severity_score,
+
+    SUM(CASE WHEN d.severity = 'Critical' THEN 1 ELSE 0 END) AS critical_cases,
+    SUM(CASE WHEN d.severity = 'Severe'   THEN 1 ELSE 0 END) AS severe_cases,
+    SUM(CASE WHEN d.is_primary            THEN 1 ELSE 0 END) AS primary_diagnosis_count,
+
+    ROUND(
+        100.0 * SUM(CASE WHEN a.outcome = 'Deceased' THEN 1 ELSE 0 END)
+        / NULLIF(COUNT(*), 0),
+        1
+    )                                       AS mortality_rate_pct
+
+FROM diag d
+LEFT JOIN adm a USING (admission_id)
+GROUP BY d.icd_code, d.diagnosis_name, d.department
+ORDER BY total_cases DESC
+    );
+  
+  
+[0m13:30:38.834211 [debug] [Thread-1 (]: SQL status: OK in 0.124 seconds
+[0m13:30:38.908428 [debug] [Thread-4 (]: SQL status: OK in 0.215 seconds
+[0m13:30:39.022841 [debug] [Thread-3 (]: SQL status: OK in 0.297 seconds
+[0m13:30:39.053304 [debug] [Thread-2 (]: SQL status: OK in 0.352 seconds
+[0m13:30:39.058134 [debug] [Thread-1 (]: Using duckdb connection "model.hospital_dbt.outcome_analysis"
+[0m13:30:39.085284 [debug] [Thread-4 (]: Using duckdb connection "model.hospital_dbt.daily_admissions"
+[0m13:30:39.128234 [debug] [Thread-3 (]: Using duckdb connection "model.hospital_dbt.diagnosis_stats"
+[0m13:30:39.162187 [debug] [Thread-1 (]: On model.hospital_dbt.outcome_analysis: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.outcome_analysis"} */
+alter table "hospital"."main_marts"."outcome_analysis__dbt_tmp" rename to "outcome_analysis"
+[0m13:30:39.166483 [debug] [Thread-2 (]: Using duckdb connection "model.hospital_dbt.patient_summary"
+[0m13:30:39.176233 [debug] [Thread-4 (]: On model.hospital_dbt.daily_admissions: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.daily_admissions"} */
+alter table "hospital"."main_marts"."daily_admissions__dbt_tmp" rename to "daily_admissions"
+[0m13:30:39.186593 [debug] [Thread-3 (]: On model.hospital_dbt.diagnosis_stats: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.diagnosis_stats"} */
+alter table "hospital"."main_marts"."diagnosis_stats__dbt_tmp" rename to "diagnosis_stats"
+[0m13:30:39.200841 [debug] [Thread-1 (]: SQL status: OK in 0.004 seconds
+[0m13:30:39.213942 [debug] [Thread-2 (]: On model.hospital_dbt.patient_summary: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.patient_summary"} */
+alter table "hospital"."main_marts"."patient_summary__dbt_tmp" rename to "patient_summary"
+[0m13:30:39.229065 [debug] [Thread-4 (]: SQL status: OK in 0.004 seconds
+[0m13:30:39.243646 [debug] [Thread-3 (]: SQL status: OK in 0.004 seconds
+[0m13:30:39.331240 [debug] [Thread-2 (]: SQL status: OK in 0.046 seconds
+[0m13:30:39.335781 [debug] [Thread-1 (]: On model.hospital_dbt.outcome_analysis: COMMIT
+[0m13:30:39.360570 [debug] [Thread-4 (]: On model.hospital_dbt.daily_admissions: COMMIT
+[0m13:30:39.420180 [debug] [Thread-3 (]: On model.hospital_dbt.diagnosis_stats: COMMIT
+[0m13:30:39.447428 [debug] [Thread-2 (]: On model.hospital_dbt.patient_summary: COMMIT
+[0m13:30:39.464361 [debug] [Thread-1 (]: Using duckdb connection "model.hospital_dbt.outcome_analysis"
+[0m13:30:39.481204 [debug] [Thread-4 (]: Using duckdb connection "model.hospital_dbt.daily_admissions"
+[0m13:30:39.504956 [debug] [Thread-3 (]: Using duckdb connection "model.hospital_dbt.diagnosis_stats"
+[0m13:30:39.517007 [debug] [Thread-2 (]: Using duckdb connection "model.hospital_dbt.patient_summary"
+[0m13:30:39.544232 [debug] [Thread-1 (]: On model.hospital_dbt.outcome_analysis: COMMIT
+[0m13:30:39.559398 [debug] [Thread-4 (]: On model.hospital_dbt.daily_admissions: COMMIT
+[0m13:30:39.572080 [debug] [Thread-3 (]: On model.hospital_dbt.diagnosis_stats: COMMIT
+[0m13:30:39.581614 [debug] [Thread-2 (]: On model.hospital_dbt.patient_summary: COMMIT
+[0m13:30:39.632345 [debug] [Thread-1 (]: SQL status: OK in 0.038 seconds
+[0m13:30:39.662604 [debug] [Thread-2 (]: SQL status: OK in 0.035 seconds
+[0m13:30:39.682713 [debug] [Thread-1 (]: Using duckdb connection "model.hospital_dbt.outcome_analysis"
+[0m13:30:39.706379 [debug] [Thread-3 (]: SQL status: OK in 0.092 seconds
+[0m13:30:39.717619 [debug] [Thread-2 (]: Using duckdb connection "model.hospital_dbt.patient_summary"
+[0m13:30:39.722904 [debug] [Thread-4 (]: SQL status: OK in 0.121 seconds
+[0m13:30:39.727462 [debug] [Thread-1 (]: On model.hospital_dbt.outcome_analysis: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.outcome_analysis"} */
+drop table if exists "hospital"."main_marts"."outcome_analysis__dbt_backup" cascade
+[0m13:30:39.762834 [debug] [Thread-3 (]: Using duckdb connection "model.hospital_dbt.diagnosis_stats"
+[0m13:30:39.768655 [debug] [Thread-2 (]: On model.hospital_dbt.patient_summary: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.patient_summary"} */
+drop table if exists "hospital"."main_marts"."patient_summary__dbt_backup" cascade
+[0m13:30:39.805613 [debug] [Thread-4 (]: Using duckdb connection "model.hospital_dbt.daily_admissions"
+[0m13:30:39.814477 [debug] [Thread-1 (]: SQL status: OK in 0.005 seconds
+[0m13:30:39.824602 [debug] [Thread-3 (]: On model.hospital_dbt.diagnosis_stats: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.diagnosis_stats"} */
+drop table if exists "hospital"."main_marts"."diagnosis_stats__dbt_backup" cascade
+[0m13:30:39.837267 [debug] [Thread-2 (]: SQL status: OK in 0.003 seconds
+[0m13:30:39.846792 [debug] [Thread-4 (]: On model.hospital_dbt.daily_admissions: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "model.hospital_dbt.daily_admissions"} */
+drop table if exists "hospital"."main_marts"."daily_admissions__dbt_backup" cascade
+[0m13:30:39.870701 [debug] [Thread-1 (]: On model.hospital_dbt.outcome_analysis: Close
+[0m13:30:39.880826 [debug] [Thread-3 (]: SQL status: OK in 0.003 seconds
+[0m13:30:39.907673 [debug] [Thread-2 (]: On model.hospital_dbt.patient_summary: Close
+[0m13:30:39.922112 [debug] [Thread-4 (]: SQL status: OK in 0.003 seconds
+[0m13:30:39.933077 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x757819fc3440>]}
+[0m13:30:39.962158 [debug] [Thread-3 (]: On model.hospital_dbt.diagnosis_stats: Close
+[0m13:30:39.970812 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x757819fdb770>]}
+[0m13:30:39.988030 [debug] [Thread-4 (]: On model.hospital_dbt.daily_admissions: Close
+[0m13:30:39.999971 [info ] [Thread-1 (]: 5 of 7 OK created sql table model main_marts.outcome_analysis .................. [[32mOK[0m in 2.37s]
+[0m13:30:40.013362 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x757819fdb1a0>]}
+[0m13:30:40.024040 [info ] [Thread-2 (]: 7 of 7 OK created sql table model main_marts.patient_summary ................... [[32mOK[0m in 2.26s]
+[0m13:30:40.047788 [debug] [Thread-1 (]: Finished running node model.hospital_dbt.outcome_analysis
+[0m13:30:40.067505 [info ] [Thread-3 (]: 6 of 7 OK created sql table model main_marts.diagnosis_stats ................... [[32mOK[0m in 2.32s]
+[0m13:30:40.083536 [debug] [Thread-2 (]: Finished running node model.hospital_dbt.patient_summary
+[0m13:30:40.102770 [debug] [Thread-3 (]: Finished running node model.hospital_dbt.diagnosis_stats
+[0m13:30:40.334064 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '846b423f-ff52-462c-8328-181d0e61021e', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x757819f663f0>]}
+[0m13:30:40.345646 [info ] [Thread-4 (]: 4 of 7 OK created sql table model main_marts.daily_admissions .................. [[32mOK[0m in 2.79s]
+[0m13:30:40.357426 [debug] [Thread-4 (]: Finished running node model.hospital_dbt.daily_admissions
+[0m13:30:40.376226 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:30:40.384832 [debug] [MainThread]: On master: BEGIN
+[0m13:30:40.394733 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m13:30:40.608763 [debug] [MainThread]: SQL status: OK in 0.214 seconds
+[0m13:30:40.616174 [debug] [MainThread]: On master: COMMIT
+[0m13:30:40.625464 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:30:40.634116 [debug] [MainThread]: On master: COMMIT
+[0m13:30:40.644798 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m13:30:40.652434 [debug] [MainThread]: On master: Close
+[0m13:30:40.677491 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:30:40.684558 [debug] [MainThread]: Connection 'list_hospital_main_marts' was properly closed.
+[0m13:30:40.692584 [debug] [MainThread]: Connection 'list_hospital_main_staging' was properly closed.
+[0m13:30:40.700586 [debug] [MainThread]: Connection 'model.hospital_dbt.outcome_analysis' was properly closed.
+[0m13:30:40.708729 [debug] [MainThread]: Connection 'model.hospital_dbt.patient_summary' was properly closed.
+[0m13:30:40.716268 [debug] [MainThread]: Connection 'model.hospital_dbt.diagnosis_stats' was properly closed.
+[0m13:30:40.726505 [debug] [MainThread]: Connection 'model.hospital_dbt.daily_admissions' was properly closed.
+[0m13:30:40.748135 [info ] [MainThread]: 
+[0m13:30:40.757074 [info ] [MainThread]: Finished running 4 table models, 3 view models in 0 hours 0 minutes and 9.23 seconds (9.23s).
+[0m13:30:40.780064 [debug] [MainThread]: Command end result
+[0m13:30:41.765643 [debug] [MainThread]: Wrote artifact WritableManifest to ./target/manifest.json
+[0m13:30:41.802707 [debug] [MainThread]: Wrote artifact SemanticManifest to ./target/semantic_manifest.json
+[0m13:30:41.876638 [debug] [MainThread]: Wrote artifact RunExecutionResult to ./target/run_results.json
+[0m13:30:41.884821 [info ] [MainThread]: 
+[0m13:30:41.895113 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m13:30:41.904970 [info ] [MainThread]: 
+[0m13:30:41.915566 [info ] [MainThread]: Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=7
+[0m13:30:41.931697 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 25.871891, "process_in_blocks": "9240", "process_kernel_time": 4.221551, "process_mem_max_rss": "212412", "process_out_blocks": "1904", "process_user_time": 36.685936}
+[0m13:30:41.941723 [debug] [MainThread]: Command `dbt run` succeeded at 13:30:41.940790 after 25.89 seconds
+[0m13:30:41.951420 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x757887c52000>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7578878f4620>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7578878f52e0>]}
+[0m13:30:41.960513 [debug] [MainThread]: Flushing usage events
+[0m13:30:43.778171 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m13:31:03.315989 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbe018fe30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbe006dc10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbe0ca9640>]}
+
+
+============================== 13:31:03.363172 | 5a757ad4-a2e3-44a9-8733-41743bf87827 ==============================
+[0m13:31:03.363172 [info ] [MainThread]: Running with dbt=1.11.11
+[0m13:31:03.372219 [debug] [MainThread]: running dbt with arguments {'introspect': 'True', 'indirect_selection': 'eager', 'profiles_dir': '.', 'invocation_command': 'dbt test --profiles-dir . --project-dir .', 'write_json': 'True', 'cache_selected_only': 'False', 'quiet': 'False', 'target_path': 'None', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'log_cache_events': 'False', 'log_format': 'default', 'empty': 'None', 'fail_fast': 'False', 'use_experimental_parser': 'False', 'partial_parse': 'True', 'debug': 'False', 'warn_error': 'None', 'printer_width': '80', 'use_colors': 'True', 'version_check': 'True', 'send_anonymous_usage_stats': 'True', 'static_parser': 'True', 'log_path': 'logs'}
+[0m13:31:05.076389 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '5a757ad4-a2e3-44a9-8733-41743bf87827', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbdfd66870>]}
+[0m13:31:05.558221 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '5a757ad4-a2e3-44a9-8733-41743bf87827', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbdfd71160>]}
+[0m13:31:05.567749 [info ] [MainThread]: Registered adapter: duckdb=1.8.1
+[0m13:31:06.038304 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m13:31:07.272259 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m13:31:07.279768 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m13:31:07.286508 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m13:31:07.505735 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '5a757ad4-a2e3-44a9-8733-41743bf87827', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbdc169640>]}
+[0m13:31:08.151736 [debug] [MainThread]: Wrote artifact WritableManifest to ./target/manifest.json
+[0m13:31:08.184613 [debug] [MainThread]: Wrote artifact SemanticManifest to ./target/semantic_manifest.json
+[0m13:31:08.337362 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '5a757ad4-a2e3-44a9-8733-41743bf87827', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbd1c7ce60>]}
+[0m13:31:08.344973 [info ] [MainThread]: Found 7 models, 1 test, 466 macros
+[0m13:31:08.352440 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '5a757ad4-a2e3-44a9-8733-41743bf87827', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbdfeed220>]}
+[0m13:31:08.367473 [info ] [MainThread]: 
+[0m13:31:08.374883 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m13:31:08.382512 [info ] [MainThread]: 
+[0m13:31:08.390750 [debug] [MainThread]: Acquiring new duckdb connection 'master'
+[0m13:31:08.430370 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_hospital_main_marts'
+[0m13:31:08.434497 [debug] [ThreadPool]: Acquiring new duckdb connection 'list_hospital_main_staging'
+[0m13:31:08.704180 [debug] [ThreadPool]: Using duckdb connection "list_hospital_main_marts"
+[0m13:31:08.707185 [debug] [ThreadPool]: Using duckdb connection "list_hospital_main_staging"
+[0m13:31:08.714166 [debug] [ThreadPool]: On list_hospital_main_marts: BEGIN
+[0m13:31:08.720604 [debug] [ThreadPool]: On list_hospital_main_staging: BEGIN
+[0m13:31:08.728615 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:31:08.735999 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m13:31:08.899268 [debug] [ThreadPool]: SQL status: OK in 0.171 seconds
+[0m13:31:08.901908 [debug] [ThreadPool]: SQL status: OK in 0.166 seconds
+[0m13:31:08.908276 [debug] [ThreadPool]: Using duckdb connection "list_hospital_main_marts"
+[0m13:31:08.915879 [debug] [ThreadPool]: Using duckdb connection "list_hospital_main_staging"
+[0m13:31:08.922986 [debug] [ThreadPool]: On list_hospital_main_marts: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "connection_name": "list_hospital_main_marts"} */
+select
+      'hospital' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where table_schema = 'main_marts'
+    and table_catalog = 'hospital'
+  
+[0m13:31:08.930684 [debug] [ThreadPool]: On list_hospital_main_staging: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "connection_name": "list_hospital_main_staging"} */
+select
+      'hospital' as database,
+      table_name as name,
+      table_schema as schema,
+      CASE table_type
+        WHEN 'BASE TABLE' THEN 'table'
+        WHEN 'VIEW' THEN 'view'
+        WHEN 'LOCAL TEMPORARY' THEN 'table'
+        END as type
+    from system.information_schema.tables
+    where table_schema = 'main_staging'
+    and table_catalog = 'hospital'
+  
+[0m13:31:08.956710 [debug] [ThreadPool]: SQL status: OK in 0.019 seconds
+[0m13:31:08.960396 [debug] [ThreadPool]: SQL status: OK in 0.017 seconds
+[0m13:31:08.974248 [debug] [ThreadPool]: On list_hospital_main_marts: ROLLBACK
+[0m13:31:08.986192 [debug] [ThreadPool]: On list_hospital_main_staging: ROLLBACK
+[0m13:31:08.996260 [debug] [ThreadPool]: Failed to rollback 'list_hospital_main_marts'
+[0m13:31:09.005453 [debug] [ThreadPool]: Failed to rollback 'list_hospital_main_staging'
+[0m13:31:09.012633 [debug] [ThreadPool]: On list_hospital_main_marts: Close
+[0m13:31:09.020138 [debug] [ThreadPool]: On list_hospital_main_staging: Close
+[0m13:31:09.058601 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '5a757ad4-a2e3-44a9-8733-41743bf87827', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbdc11a8a0>]}
+[0m13:31:09.066406 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:31:09.073843 [debug] [MainThread]: On master: BEGIN
+[0m13:31:09.082063 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m13:31:09.235661 [debug] [MainThread]: SQL status: OK in 0.154 seconds
+[0m13:31:09.242625 [debug] [MainThread]: On master: COMMIT
+[0m13:31:09.250087 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:31:09.256620 [debug] [MainThread]: On master: COMMIT
+[0m13:31:09.266428 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m13:31:09.274363 [debug] [MainThread]: On master: Close
+[0m13:31:09.322880 [debug] [Thread-1 (]: Began running node test.hospital_dbt.assert_valid_age
+[0m13:31:09.330455 [info ] [Thread-1 (]: 1 of 1 START test assert_valid_age ............................................. [RUN]
+[0m13:31:09.338494 [debug] [Thread-1 (]: Acquiring new duckdb connection 'test.hospital_dbt.assert_valid_age'
+[0m13:31:09.346256 [debug] [Thread-1 (]: Began compiling node test.hospital_dbt.assert_valid_age
+[0m13:31:09.392643 [debug] [Thread-1 (]: Writing injected SQL for node "test.hospital_dbt.assert_valid_age"
+[0m13:31:09.450162 [debug] [Thread-1 (]: Began executing node test.hospital_dbt.assert_valid_age
+[0m13:31:09.584582 [debug] [Thread-1 (]: Writing runtime sql for node "test.hospital_dbt.assert_valid_age"
+[0m13:31:09.660776 [debug] [Thread-1 (]: Using duckdb connection "test.hospital_dbt.assert_valid_age"
+[0m13:31:09.671300 [debug] [Thread-1 (]: On test.hospital_dbt.assert_valid_age: BEGIN
+[0m13:31:09.683461 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m13:31:09.883661 [debug] [Thread-1 (]: SQL status: OK in 0.200 seconds
+[0m13:31:09.892126 [debug] [Thread-1 (]: Using duckdb connection "test.hospital_dbt.assert_valid_age"
+[0m13:31:09.900724 [debug] [Thread-1 (]: On test.hospital_dbt.assert_valid_age: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "hospital_duckdb", "target_name": "dev", "node_id": "test.hospital_dbt.assert_valid_age"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  SELECT *
+FROM "hospital"."main_staging"."stg_patients"
+WHERE age_years < 0
+   OR age_years > 130
+  
+  
+      
+    ) dbt_internal_test
+[0m13:31:09.930456 [debug] [Thread-1 (]: SQL status: OK in 0.022 seconds
+[0m13:31:09.963789 [debug] [Thread-1 (]: On test.hospital_dbt.assert_valid_age: ROLLBACK
+[0m13:31:09.975086 [debug] [Thread-1 (]: Failed to rollback 'test.hospital_dbt.assert_valid_age'
+[0m13:31:09.983004 [debug] [Thread-1 (]: On test.hospital_dbt.assert_valid_age: Close
+[0m13:31:10.005294 [info ] [Thread-1 (]: 1 of 1 PASS assert_valid_age ................................................... [[32mPASS[0m in 0.67s]
+[0m13:31:10.015762 [debug] [Thread-1 (]: Finished running node test.hospital_dbt.assert_valid_age
+[0m13:31:10.032363 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:31:10.039045 [debug] [MainThread]: On master: BEGIN
+[0m13:31:10.046957 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m13:31:10.208423 [debug] [MainThread]: SQL status: OK in 0.161 seconds
+[0m13:31:10.216367 [debug] [MainThread]: On master: COMMIT
+[0m13:31:10.223013 [debug] [MainThread]: Using duckdb connection "master"
+[0m13:31:10.230898 [debug] [MainThread]: On master: COMMIT
+[0m13:31:10.239495 [debug] [MainThread]: SQL status: OK in 0.002 seconds
+[0m13:31:10.247887 [debug] [MainThread]: On master: Close
+[0m13:31:10.266216 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m13:31:10.272751 [debug] [MainThread]: Connection 'list_hospital_main_marts' was properly closed.
+[0m13:31:10.280848 [debug] [MainThread]: Connection 'list_hospital_main_staging' was properly closed.
+[0m13:31:10.287659 [debug] [MainThread]: Connection 'test.hospital_dbt.assert_valid_age' was properly closed.
+[0m13:31:10.295672 [info ] [MainThread]: 
+[0m13:31:10.302890 [info ] [MainThread]: Finished running 1 test in 0 hours 0 minutes and 1.91 seconds (1.91s).
+[0m13:31:10.312434 [debug] [MainThread]: Command end result
+[0m13:31:10.679540 [debug] [MainThread]: Wrote artifact WritableManifest to ./target/manifest.json
+[0m13:31:10.711889 [debug] [MainThread]: Wrote artifact SemanticManifest to ./target/semantic_manifest.json
+[0m13:31:10.779513 [debug] [MainThread]: Wrote artifact RunExecutionResult to ./target/run_results.json
+[0m13:31:10.786603 [info ] [MainThread]: 
+[0m13:31:10.796639 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m13:31:10.804805 [info ] [MainThread]: 
+[0m13:31:10.814066 [info ] [MainThread]: Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1
+[0m13:31:10.824805 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 8.002304, "process_in_blocks": "5686", "process_kernel_time": 1.591163, "process_mem_max_rss": "160844", "process_out_blocks": "0", "process_user_time": 18.216215}
+[0m13:31:10.833820 [debug] [MainThread]: Command `dbt test` succeeded at 13:31:10.832970 after 8.01 seconds
+[0m13:31:10.840370 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbe0d13aa0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbe0d3ca70>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7bfbe1355a30>]}
+[0m13:31:10.849833 [debug] [MainThread]: Flushing usage events
+[0m13:31:12.089050 [debug] [MainThread]: An error was encountered while trying to flush usage events

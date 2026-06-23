@@ -70,7 +70,7 @@ def summary():
         "total_diagnoses":  query("SELECT COUNT(*) AS n FROM raw.diagnoses")[0]["n"],
         "avg_length_of_stay": query("""
             SELECT ROUND(AVG(length_of_stay_days), 1) AS n
-            FROM marts.patient_summary
+            FROM main_marts.patient_summary
             WHERE length_of_stay_days IS NOT NULL
         """)[0]["n"],
     }
@@ -86,7 +86,7 @@ def get_patients(
     return query(f"""
         SELECT patient_id, gender, age_years, blood_type,
                city, country, total_admissions, total_diagnoses
-        FROM marts.patient_summary
+        FROM main_marts.patient_summary
         {where}
         ORDER BY total_admissions DESC
         LIMIT {limit} OFFSET {offset}
@@ -98,7 +98,7 @@ def daily_admissions(days: int = Query(default=30, le=365)):
     return query(f"""
         SELECT admission_day, total_admissions, emergency_admissions,
                planned_admissions, avg_length_of_stay
-        FROM marts.daily_admissions
+        FROM main_marts.daily_admissions
         ORDER BY admission_day DESC
         LIMIT {days}
     """)
@@ -110,7 +110,7 @@ def admissions_by_ward():
         SELECT ward,
                SUM(total_admissions)             AS total_admissions,
                ROUND(AVG(avg_length_of_stay), 1) AS avg_los
-        FROM marts.daily_admissions
+        FROM main_marts.daily_admissions
         WHERE ward IS NOT NULL
         GROUP BY ward
         ORDER BY total_admissions DESC
@@ -122,7 +122,7 @@ def top_diagnoses(limit: int = Query(default=10, le=50)):
     return query(f"""
         SELECT icd_code, diagnosis_name, department,
                total_cases, avg_severity_score
-        FROM marts.diagnosis_stats
+        FROM main_marts.diagnosis_stats
         ORDER BY total_cases DESC
         LIMIT {limit}
     """)
@@ -132,6 +132,6 @@ def top_diagnoses(limit: int = Query(default=10, le=50)):
 def outcomes():
     return query("""
         SELECT outcome, total_patients, pct_of_total
-        FROM marts.outcome_analysis
+        FROM main_marts.outcome_analysis
         ORDER BY total_patients DESC
     """)

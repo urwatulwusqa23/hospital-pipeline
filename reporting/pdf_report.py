@@ -31,17 +31,17 @@ def load_summary_data(db_path: str) -> dict:
         "total_diagnoses":   conn.execute("SELECT COUNT(*) FROM raw.diagnoses").fetchone()[0],
         "outcomes":          conn.execute("""
             SELECT outcome, total_patients, pct_of_total
-            FROM marts.outcome_analysis
+            FROM main_marts.outcome_analysis
             ORDER BY total_patients DESC
         """).df(),
         "top_diagnoses":     conn.execute("""
             SELECT diagnosis_name, icd_code, total_cases, avg_severity_score
-            FROM marts.diagnosis_stats
+            FROM main_marts.diagnosis_stats
             ORDER BY total_cases DESC LIMIT 10
         """).df(),
         "ward_summary":      conn.execute("""
             SELECT ward, SUM(total_admissions) AS admissions
-            FROM marts.daily_admissions
+            FROM main_marts.daily_admissions
             GROUP BY ward
             ORDER BY admissions DESC
         """).df() if "ward" in [
@@ -51,12 +51,12 @@ def load_summary_data(db_path: str) -> dict:
         ] else pd.DataFrame({"ward": [], "admissions": []}),
         "avg_los":           conn.execute("""
             SELECT ROUND(AVG(length_of_stay_days), 1) AS avg_los
-            FROM marts.patient_summary
+            FROM main_marts.patient_summary
             WHERE length_of_stay_days IS NOT NULL
         """).fetchone()[0],
         "mortality_rate":    conn.execute("""
             SELECT ROUND(pct_of_total, 1)
-            FROM marts.outcome_analysis
+            FROM main_marts.outcome_analysis
             WHERE outcome = 'Deceased'
         """).fetchone(),
     }

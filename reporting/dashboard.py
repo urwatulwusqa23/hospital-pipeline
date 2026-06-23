@@ -17,10 +17,10 @@ COLORS = ["#6366f1", "#f59e0b", "#10b981", "#ef4444",
 def load_data(db_path: str) -> dict[str, pd.DataFrame]:
     conn = duckdb.connect(db_path, read_only=True)
     data = {
-        "daily":     conn.execute("SELECT * FROM marts.daily_admissions ORDER BY admission_day DESC").df(),
-        "diagnosis": conn.execute("SELECT * FROM marts.diagnosis_stats ORDER BY total_cases DESC LIMIT 15").df(),
-        "outcome":   conn.execute("SELECT * FROM marts.outcome_analysis").df(),
-        "patients":  conn.execute("SELECT * FROM marts.patient_summary LIMIT 500").df(),
+        "daily":     conn.execute("SELECT * FROM main_marts.daily_admissions ORDER BY admission_day DESC").df(),
+        "diagnosis": conn.execute("SELECT * FROM main_marts.diagnosis_stats ORDER BY total_cases DESC LIMIT 15").df(),
+        "outcome":   conn.execute("SELECT * FROM main_marts.outcome_analysis").df(),
+        "patients":  conn.execute("SELECT * FROM main_marts.patient_summary LIMIT 500").df(),
     }
     conn.close()
     return data
